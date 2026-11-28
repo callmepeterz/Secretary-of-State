@@ -21,7 +21,7 @@ function fx(text, reload = false){
         extracted.url.hostname = newHostname;
 
         [...extracted.url.searchParams.keys()].forEach(param => {
-            if(fxMatch.removedSearchParams.includes(param) ||
+            if(fxMatch.removedSearchParams.map(s => new RegExp(`^${s}$`, "i")).some(r => r.test(param)) ||
             fxGlobalRemovedParams.params.includes(param) ||
             fxGlobalRemovedParams.prefixes.some(prefix => param.startsWith(prefix)))
             extracted.url.searchParams.delete(param);
