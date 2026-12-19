@@ -12,9 +12,6 @@ module.exports = {
         if(!message.content || message.author.bot) return;
         
         let {urlList, buttonUrl} = fx(message.content);
-                console.log("url")
-        console.log(urlList)
-        console.log(buttonUrl)
         if(!urlList) return;
 
         const buttons = [
