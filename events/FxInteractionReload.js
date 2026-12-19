@@ -29,8 +29,8 @@ module.exports = {
 
         if(!originalMessage) return interaction.deferUpdate();
 
-        let {fxList, _} = fx(originalMessage?.content, true);
-        message.edit(fxList?.slice(0, 2000) || null).catch(() => {});
+        let {urlList} = fx(originalMessage?.content, true);
+        message.edit(urlList?.slice(0, 2000) || null).catch(() => {});
         interaction.deferUpdate();
     }
 }
