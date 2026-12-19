@@ -29,7 +29,7 @@ module.exports = {
 
         if(!originalMessage) return interaction.deferUpdate();
 
-        let fxList = fx(originalMessage?.content, true);
+        let {fxList, _} = fx(originalMessage?.content, true);
         message.edit(fxList?.slice(0, 2000) || null).catch(() => {});
         interaction.deferUpdate();
     }

@@ -6,19 +6,16 @@ module.exports = { fx };
 
 /**
  * @param {String} text 
- * @returns {String | null}
+ * @returns {{urlList: String | null, buttonUrl: String | null}}
  */
 function fx(text, reload = false){
     if(!text) return null;
     let urlList = "";
-    extractURLs(text)?.forEach(extracted => {
+    let buttonUrl = "";
+    extractURLs(text)?.forEach((extracted, i) => {
         let parsedHostname = parse(extracted.url.hostname);
         let fxMatch = matchFx(extracted.url);
         if(!fxMatch) return;
-
-        let newSubdomain = fxMatch.preservesWWW ? parsedHostname.subdomain : removeWWWSubdomain(parsedHostname.subdomain);
-        let newHostname = attachSubdomain(fxMatch.preservesSubdomains ? newSubdomain : "") + randomSelect(fxMatch.replacementDomains);
-        extracted.url.hostname = newHostname;
 
         [...extracted.url.searchParams.keys()].forEach(param => {
             if(fxMatch.removedSearchParams.map(s => new RegExp(`^${s}$`, "i")).some(r => r.test(param)) ||
@@ -26,6 +23,12 @@ function fx(text, reload = false){
             fxGlobalRemovedParams.prefixes.some(prefix => param.startsWith(prefix)))
             extracted.url.searchParams.delete(param);
         });
+
+        if(!buttonUrl) buttonUrl = extracted.url.href;
+
+        let newSubdomain = fxMatch.preservesWWW ? parsedHostname.subdomain : removeWWWSubdomain(parsedHostname.subdomain);
+        let newHostname = attachSubdomain(fxMatch.preservesSubdomains ? newSubdomain : "") + randomSelect(fxMatch.replacementDomains);
+        extracted.url.hostname = newHostname;
 
         if(reload) extracted.url.searchParams.set("_sosfxr", Math.floor(Math.random() * 10000).toString());
 
@@ -35,7 +38,7 @@ function fx(text, reload = false){
     
     if(!urlList.length) return null;
     if(spoilerRegex.test(text)) urlList = `||${urlList}||`;
-    return urlList;
+    return {urlList, buttonUrl};
 }
 
 /**
