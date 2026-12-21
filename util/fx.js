@@ -36,7 +36,7 @@ function fx(text, reload = false){
         urlList += (extracted.suppressEmbeds ? `<${extracted.url.href}>` : extracted.url.href) + "\n";
     });
     
-    if(!urlList.length) return null;
+    if(!urlList.length) return {urlList: null, buttonUrl: null};
     if(spoilerRegex.test(text)) urlList = `||${urlList}||`;
     return {urlList, buttonUrl};
 }
