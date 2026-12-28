@@ -6,7 +6,7 @@ module.exports = {
             preservesSubdomains: false,
             preservesWWW: false,
             replacementDomains: ["fxtwitter.com", "girlcockx.com", "hotyurisex.com", "yaoisex.com", "boypussyx.com", "mpregx.com", "faggotx.com"],
-            removedSearchParams: ["s", "t", "twclid", "a"],   
+            removedSearchParams: ["s", "t", "twclid", "a", "[A-Z0-9]{2}"],   
         },
         {
             matchDomains: ["instagram.com"],
