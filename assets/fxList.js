@@ -5,7 +5,7 @@ module.exports = {
             matchPaths: [],
             preservesSubdomains: false,
             preservesWWW: false,
-            replacementDomains: ["fxtwitter.com", "girlcockx.com", "hotyurisex.com", "yaoisex.com", "boypussyx.com", "mpregx.com", "faggotx.com"],
+            replacementDomains: ["fxtwitter.com", "girlcockx.com", "hotyurisex.com", "yaoisex.com", "boypussyx.com", "mpregx.com", "faggotx.com", "hitlerx.com", "cunnyx.com", "catgirlsex.com"],
             removedSearchParams: ["s", "t", "twclid", "a", "[a-zA-Z0-9]{2}"],   
         },
         {
